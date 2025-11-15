@@ -7,12 +7,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.google.protobuf.Api;
 import com.momentumpick.apiPayload.ApiResponse;
 import com.momentumpick.apiPayload.code.status.ErrorStatus;
 import com.momentumpick.apiPayload.exception.handler.DBHandler;
 import com.momentumpick.converter.StockAnalysisConverter;
 import com.momentumpick.domain.entity.StockAnalysis;
 import com.momentumpick.dto.StockAnalysisResponse;
+import com.momentumpick.service.stockAnalysis.StockAnalysisApiService;
 import com.momentumpick.service.stockAnalysis.StockAnalysisService;
 
 import lombok.RequiredArgsConstructor;
@@ -22,16 +24,16 @@ import lombok.RequiredArgsConstructor;
 public class StockAnalysisController {
 
 	private final StockAnalysisService stockAnalysisService;
-
+	private final StockAnalysisApiService stockAnalysisApiService;
 	private final StockAnalysisConverter stockAnalysisConverter;
 
 	// 주식 분석 데이터를 FastAPI에서 가져와 DB에 저장하는 API
 	@GetMapping("/api/stock-analysis")
-	public ApiResponse<String> fetchAndSaveStockAnalysis() {
+	public ApiResponse<StockAnalysisResponse> fetchAndSaveStockAnalysis() {
 		try {
 			// FastAPI에서 주식 분석 데이터를 가져와 DB에 저장
-			stockAnalysisService.saveStockAnalysis();
-			return ApiResponse.onSuccess("주식 분석 데이터가 DB에 저장되었습니다.");
+			// stockAnalysisService.saveStockAnalysis();
+			return ApiResponse.onSuccess(stockAnalysisApiService.getStockAnalysis());
 		} catch (Exception e) {
 			// 예외가 발생하면 오류 메시지를 반환
 			System.out.println("e = " + e);

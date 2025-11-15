@@ -25,10 +25,10 @@ public class StockChartController {
 	 * 예: GET /api/stock-chart/005930
 	 * 반환: ApiResponse<List<StockChartPointDto>>
 	 */
-	@GetMapping("/api/stock-chart/{ticker}")
-	public ApiResponse<List<StockChartPointDto>> getStockChart(@PathVariable String ticker) {
+	@GetMapping("/api/stock-chart/{tickerId}")
+	public ApiResponse<List<StockChartPointDto>> getStockChart(@PathVariable String tickerId) {
 		try {
-			List<StockChartPointDto> chart = stockChartService.getStockChart(ticker);
+			List<StockChartPointDto> chart = stockChartService.getStockChart(tickerId);
 			return ApiResponse.onSuccess(chart);
 		} catch (Exception e) {
 			System.out.println("e = " + e);

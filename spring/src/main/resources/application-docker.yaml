@@ -3,6 +3,9 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://mysql:3306/momentumpick}
     username: ${SPRING_DATASOURCE_USERNAME:root}
     password: ${SPRING_DATASOURCE_PASSWORD:rootpassword}
+    hikari:
+      connection-timeout: 60000  # 추가: 60초 대기
+      maximum-pool-size: 10
 
   jpa:
     hibernate:
@@ -10,6 +13,8 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQL8Dialect
+        jdbc:
+          time_zone: Asia/Seoul  # 추가
 
 management:
   endpoints:

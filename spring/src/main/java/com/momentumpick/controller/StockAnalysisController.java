@@ -36,6 +36,7 @@ public class StockAnalysisController {
 			return ApiResponse.onSuccess("주식 분석 데이터가 DB에 저장되었습니다.");
 		} catch (Exception e) {
 			// 예외가 발생하면 오류 메시지를 반환
+			System.out.println("e = " + e);
 			throw new DBHandler(ErrorStatus.DB_EXCEPTION);
 		}
 	}
@@ -52,7 +53,7 @@ public class StockAnalysisController {
 			return ResponseEntity.ok(response);
 		} else {
 			// 결과가 없을 경우 404 Not Found 응답
-			return ResponseEntity.status(404).body(null);
+			throw new DBHandler(ErrorStatus.DB_EXCEPTION);
 		}
 	}
 

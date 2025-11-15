@@ -1,4 +1,4 @@
-package com.momentumpick.service;
+package com.momentumpick.service.stockAnalysis;
 
 import java.util.Optional;
 

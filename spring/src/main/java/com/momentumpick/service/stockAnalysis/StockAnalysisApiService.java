@@ -1,4 +1,4 @@
-package com.momentumpick.service;
+package com.momentumpick.service.stockAnalysis;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

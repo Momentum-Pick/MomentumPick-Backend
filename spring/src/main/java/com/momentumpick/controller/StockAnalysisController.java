@@ -2,8 +2,6 @@ package com.momentumpick.controller;
 
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.AutoConfigureOrder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,7 +13,7 @@ import com.momentumpick.apiPayload.exception.handler.DBHandler;
 import com.momentumpick.converter.StockAnalysisConverter;
 import com.momentumpick.domain.entity.StockAnalysis;
 import com.momentumpick.dto.StockAnalysisResponse;
-import com.momentumpick.service.StockAnalysisService;
+import com.momentumpick.service.stockAnalysis.StockAnalysisService;
 
 import lombok.RequiredArgsConstructor;
 
